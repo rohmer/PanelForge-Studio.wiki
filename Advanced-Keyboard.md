@@ -116,6 +116,45 @@ On ESP32, including Arduino, model/index allocations prefer enabled and initiali
 
 Bind application String variables to the target field's Text property. Applications integrating the native keyboard directly can use `lv_advanced_keyboard_bind_textarea`, `lv_advanced_keyboard_set_predictor`, and `lv_advanced_keyboard_set_language_profiles`. Borrowed model/index bytes must stay alive, and keyboard/LVGL calls run on the UI thread.
 
+## Native integration example
+
+**Creator projects need no manual keyboard creation:** enable Advanced Keyboard in Project settings and let the export/runtime create and bind it. The following example is for an application integrating the canonical AdvancedKeyboard library directly with LVGL 9.6. Initialize LVGL, display/input drivers, and a manual-layout parent first; a 480 × 320 screen gives this example room for its field and keyboard.
+
+```c
+#include <lvgl/lvgl.h>
+#include <lv_advanced_keyboard.h>
+
+lv_obj_t *docs_create_native_keyboard(lv_obj_t *parent)
+{
+    lv_obj_t *field = lv_textarea_create(parent);
+    if (!field) return NULL;
+    lv_obj_set_size(field, LV_PCT(90), 44);
+    lv_obj_align(field, LV_ALIGN_TOP_MID, 0, 16);
+    lv_textarea_set_one_line(field, true);
+    lv_textarea_set_placeholder_text(field, "Device name");
+
+    lv_obj_t *keyboard = lv_advanced_keyboard_create(parent);
+    if (!keyboard) {
+        lv_obj_delete(field);
+        return NULL;
+    }
+    lv_obj_set_size(keyboard, LV_PCT(100), 192);
+    lv_obj_align(keyboard, LV_ALIGN_BOTTOM_MID, 0, 0);
+    if (!lv_advanced_keyboard_bind_textarea(keyboard, field)) {
+        lv_obj_delete(keyboard);
+        lv_obj_delete(field);
+        return NULL;
+    }
+    return keyboard;
+}
+```
+
+The keyboard starts hidden and opens when the bound field is focused or clicked. Binding another Text area lets the same keyboard follow that field too. `lv_advanced_keyboard_set_textarea()` can explicitly activate a bound target when the application needs it.
+
+Typing does not require a prediction model. Suggestions, spelling checks, and autocorrect require an attached canonical predictor. A full build normally starts with its optional built-in English model. For a custom model, attach a prepared predictor with `lv_advanced_keyboard_set_predictor()` or configure language profiles with their matching trie/index resources. Selecting a layout alone does not translate or replace a prediction model.
+
+The parent owns both objects; the keyboard borrows its target and never owns its text buffer. Keep the parent/display alive while using the controls. A custom predictor must remain alive until detached; borrowed model/index bytes must outlive the active configuration. Run these calls on the LVGL thread and retain normal tick/timer processing. The dependency's C API requires linking its portable C++ implementation; it is not supplied by an arbitrary upstream LVGL build.
+
 Shared keyboard code, tools, and models are maintained in the pinned AdvancedKeyboard dependency; Creator owns its inspector and editor integration. Exported source snapshots are generated deliverables. Make shared implementation changes in AdvancedKeyboard and regenerate those outputs.
 
 See also: [Widget properties](Widget-Properties), [Fonts and images](Fonts-and-Images), [Variables and bindings](Variables-and-Bindings), [Language models](Language-Models), and [Runtime libraries](Runtime-Libraries).

@@ -30,9 +30,11 @@ Use **View > Show panel** to reopen an individual panel, or **View > Restore all
 | Language Models | Generate, load, and compare prediction models |
 | Export | Generate C/MicroPython, export device documents, and create/build firmware projects |
 | Debug | Run screens, run from the start screen, profile, validate, and open the standalone viewer |
-| Help | Examples, shortcuts, update checks, diagnostics, and version information |
+| Help | Documentation, examples, shortcuts, update checks, diagnostics, and version information |
 
 ## Selection and editing
+
+**Help > Documentation** opens this GitHub Wiki in your default web browser. It is also available through **View > Commands...**.
 
 - Click a widget to select it. **Shift+click** adds or removes it from the selection.
 - Select a container in the Hierarchy before adding children. Internal parts of composite widgets are managed by their owner; see [Widget properties](Widget-Properties).

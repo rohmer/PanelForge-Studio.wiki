@@ -4,7 +4,9 @@ Advanced Slider is a stepped numeric input with its current value centered above
 
 Add **Advanced Slider** from **Advanced Widgets**. Use Properties to set its range and appearance, then **Run (F6)** to drag the thumb or try directional keys.
 
-![Advanced Slider with a decimal range, tick increment and formatted value in the editor](images/advanced-slider-float.png)
+![Native Advanced Slider with its value, track, ticks, and range captions](images/widgets/advanced-slider.png)
+
+*Advanced Slider renders a single stepped control with its value above the track and endpoint captions below it.*
 
 ## Properties
 
@@ -20,6 +22,10 @@ Add **Advanced Slider** from **Advanced Widgets**. Use Properties to set its ran
 | Disabled | Show the control while preventing user interaction |
 
 The captions inherit the current font. Use **Choose font...** for an explicit font override. Resize the control using its edges/corners or geometry fields; the current value stays centered above its track.
+
+![Advanced Slider with a decimal range, tick increment and formatted value in the editor](images/advanced-slider-float.png)
+
+*The inspector edits the saved range, tick increment, number type, and initial value. Run mode changes belong to the preview copy.*
 
 ## Integer example
 
@@ -86,6 +92,24 @@ Native C export exposes these public helpers in the generated API when the proje
 | `ui_advanced_slider_get_value(object)` | Read the logical value as `double` |
 | `ui_advanced_slider_configure(...)` | Atomically configure Integer range, tick, value and flags |
 | `ui_advanced_slider_configure_number(...)` | Atomically configure Float range, tick, value, decimal places and flags |
+
+### Generated C example
+
+Export a project containing the slider, include its generated `ui.h`, and call after successful `ui_init()`. Use the saved ID from the export manifest:
+
+```c
+#include "ui.h"
+
+bool docs_set_float_slider(int saved_object_id)
+{
+    lv_obj_t *slider = ui_get_object(0, saved_object_id);
+    if (!slider) return false;
+    return ui_advanced_slider_configure_number(
+        slider, 0.0, 100.0, 0.25, 25.5, 2, false, true);
+}
+```
+
+This configures a two-decimal `0.00`–`100.00` slider in quarter steps. `ui_advanced_slider_get_value(slider)` returns its logical value as `double`. Use the bound variable's generated setter when the update must also maintain variable storage, other connections, and history. Keep application code outside generated files.
 
 Setters are silent. User interaction raises the control's value-change event when the selected value actually changes. Named parts **Value**, **Slider**, **Minimum**, and **Maximum** are available through the generated advanced-part lookup.
 

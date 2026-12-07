@@ -10,6 +10,8 @@
 **Widgets and design**
 
 - [Widget catalog](Widgets)
+- [Visual widget gallery](Widget-Gallery)
+- [Bootstrap components](Bootstrap-Components)
 - [Widget properties](Widget-Properties)
 - [Advanced widgets](Advanced-Widgets)
 - [Advanced Slider](Advanced-Slider)

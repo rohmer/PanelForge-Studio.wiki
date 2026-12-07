@@ -22,6 +22,9 @@ This wiki covers the current source tree, including features that may be newer t
 
 ## Design reference
 
+- [Visual widget gallery](Widget-Gallery): images and individual references for all 44 widgets and 36 Bootstrap components.
+- [Bootstrap components](Bootstrap-Components): native recipe examples and interaction limits.
+
 - [Widget properties](Widget-Properties): geometry, styles, flags, states, and fonts.
 - [Advanced widgets](Advanced-Widgets): composite controls, codes, clock, and selection controls.
 - [Advanced Slider](Advanced-Slider): integer and decimal ranges, increments, and values.

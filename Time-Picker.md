@@ -4,7 +4,9 @@ Time picker displays a compact time field. Clicking it opens scrolling wheels fo
 
 Add **Time picker** from **Advanced Widgets**. Use **Run (F6)** to test the popup; a Design-mode click selects the widget.
 
-![Time picker popup with scrolling wheels and Done and Cancel actions](images/time-picker-popup.png)
+![Native Time picker showing its compact time field](images/widgets/time-picker.png)
+
+*The compact field keeps a form small; activating it opens the wheel popup.*
 
 ## Properties
 
@@ -22,6 +24,10 @@ For a quarter-hour schedule, choose a Minute interval of `15` and enter `09:30`.
 Changing the interval in Properties rounds the selected minute down to an available minute in the same undoable edit. Programmatic assignment follows the stricter runtime validation described below.
 
 ## Confirming or canceling a selection
+
+![Time picker popup with scrolling wheels and Done and Cancel actions](images/time-picker-popup.png)
+
+*The popup edits a temporary time. Done commits it; Cancel, Escape, or an outside click discards the draft.*
 
 1. Click the compact field to open the popup.
 2. Scroll the hour and minute wheels. In 12-hour mode, choose AM or PM.
@@ -54,6 +60,25 @@ Native C export exposes the following generated helpers when the project uses a 
 | `ui_time_picker_close(object)` | Close the popup and cancel its draft |
 | `ui_time_picker_confirm(object)` | Confirm the draft |
 | `ui_time_picker_set_options(...)` | Set display format, interval and disabled state |
+
+### Generated C example
+
+Export a project containing the picker and call this after successful `ui_init()`. The object ID comes from the export manifest:
+
+```c
+#include "ui.h"
+
+bool docs_configure_time_picker(int saved_object_id)
+{
+    lv_obj_t *picker = ui_get_object(0, saved_object_id);
+    if (!picker || !ui_time_picker_set_options(picker, true, 1, false))
+        return false;
+    if (!ui_time_picker_set_time(picker, "09:30")) return false;
+    return ui_time_picker_set_options(picker, false, 15, false);
+}
+```
+
+The example first allows single minutes, sets `09:30`, then selects 12-hour display and a 15-minute interval. This avoids depending on the previously authored interval. `ui_time_picker_get_time(picker)` remains `09:30`; the caption uses the selected display mode. Keep this integration code outside generated files and call on the LVGL thread.
 
 Programmatic setters are silent, validate before changing state, and close any open draft before applying a new value or configuration. Minutes must match the configured interval; for a 15-minute interval, `09:37` is invalid. Changing options programmatically rejects an interval incompatible with the current time rather than silently rounding it.
 
