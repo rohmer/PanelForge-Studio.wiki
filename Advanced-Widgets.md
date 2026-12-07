@@ -58,6 +58,10 @@ Menu is built from buttons, labels and layout containers; it does not depend on 
 
 Clock reads the device's local system clock and refreshes every 30 seconds. Choose **24-hour time** and **Display → Time only / Time and date**. Dates use `YYYY-MM-DD`.
 
+![Clock widget displaying 24-hour time and a date, with its selection bounds and Screen Memory estimate visible in the editor](images/clock-widget.png)
+
+*Clock in time-and-date mode. The displayed date and time come from the host or device clock rather than a saved text value.*
+
 The default is the current inherited font. Enable **Use compact clock font** only when you want the small dedicated font containing clock characters. A normal custom font can also be selected using the shared font properties. Font usage contributes to screen memory; see [Fonts and Images](Fonts-and-Images).
 
 Firmware must establish the correct clock and local timezone. Clock does not supply an RTC driver, network time synchronization, or timezone configuration.

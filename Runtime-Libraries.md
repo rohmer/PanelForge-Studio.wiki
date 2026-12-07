@@ -23,6 +23,16 @@ The implementation requires a C++17 toolchain, exceptions, RTTI, and heap memory
 
 All calls must run on the LVGL owner thread, or under the application's existing LVGL synchronization. Initialize LVGL and the display first, keep the display alive while a runtime exists, and continue driving `lv_timer_handler()`.
 
+```mermaid
+flowchart LR
+    I["Initialize LVGL and display/input drivers"] --> L["Load project successfully"]
+    L --> U["Show screens, process input, update variables"]
+    U --> T["Destroy the runtime"]
+    T --> D["Remove display and driver resources"]
+```
+
+*Runtime lifetime inside the application's LVGL lifetime. Retain drivers and required borrowed resources throughout the active UI; runtime destruction invalidates its widget handles.*
+
 ### Load a project
 
 The file API uses a registered **LVGL filesystem**, such as `S:/`, rather than host `stdio`:

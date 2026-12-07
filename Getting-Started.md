@@ -19,6 +19,10 @@ Open **Help > Welcome and examples** for an editable Admin dashboard, Sign-in fo
 
 Selecting the parent in the Hierarchy determines where a new widget is created. Dropping an existing widget onto an eligible container docks it there. The Hierarchy shows this parent-child relationship. See [Screens and layout](Screens-and-Layout).
 
+![Example device settings screen assembled from text, input fields, a button, and an Advanced Slider](images/editor-workspace.png)
+
+*An expanded example using the same workflow: name each widget in the Hierarchy, edit its properties, and preview the result before wiring device behavior.*
+
 ## Preview the screen
 
 Press **F6**, or choose **Debug > Run screen in editor**. Interact with the button and slider as a user would. The simulator loads a runtime copy; moving the slider in Run mode does not edit its saved initial value.

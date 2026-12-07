@@ -13,6 +13,10 @@ A project contains one or more screens. Each screen has a root and a tree of wid
 | Test the editing screen | **Debug > Run screen in editor** / **F6** |
 | Test startup navigation | **Debug > Run application from start** |
 
+![Screens panel with Home and Settings screens and its right-click Add screen command](images/screen-add-menu.png)
+
+*Right-click a blank area of Screens to add another screen. A screen-row context menu also offers Rename.*
+
 Confirm a rename with **Enter** or **Rename**; **Escape** or **Cancel** keeps the previous name. Screen edits support Undo/Redo. Browsing screens is a view change and does not mark the project as edited. The current editor allows up to 256 screens.
 
 The start screen and the screen you are editing can differ. Review navigation actions after deleting a screen or a target widget. [Problems](Accessibility-and-Translations) identifies broken references.

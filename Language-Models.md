@@ -26,6 +26,10 @@ Keyboard layout languages, bundled model languages, and generator languages are 
 
 **Load existing trie...** imports a previously generated model. **Stop** requests cancellation of the active job. Existing output files require replacement confirmation.
 
+![Native language model generator with corpus input, output path, worker settings, and compressed radix format](images/language-model-generator.png)
+
+*Configure corpus folders, model format, and resource budgets before starting generation. This example selects compressed radix v4 and a generic output path; no training job is running.*
+
 The editor generator currently offers English, Spanish, French, German, Greek, Arabic, Hindi, Mandarin Chinese, Bengali, Indonesian, Urdu, and Russian. The five English/Spanish/French/German/Greek profiles use bundled vocabulary filters. Other profiles preserve Unicode words and combining marks; Mandarin counts Han characters.
 
 ## Generator settings

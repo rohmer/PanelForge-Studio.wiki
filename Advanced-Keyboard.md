@@ -12,6 +12,10 @@ Advanced Keyboard provides on-screen input, language-specific layouts, suggestio
 
 The keyboard is hidden from the design canvas and Hierarchy. New projects do not require an Advanced Keyboard widget or a manual target connection. Existing projects with legacy per-widget keyboards remain supported.
 
+![Project Properties with Advanced Keyboard enabled and English and French language profiles selected](images/project-keyboard-settings.png)
+
+*Select Project above Screens to enable the keyboard and choose supported language profiles. Prediction models are assigned separately for each language.*
+
 The focused text field is the typing target. Selecting another field switches targets and preserves both fields' text. The editor temporarily scrolls the target above the keyboard and restores the viewport when it closes. This does not alter saved layout coordinates.
 
 The keyboard stays open when focus moves elsewhere. Press **Enter** to commit the current word, send the field a Ready event, and close it. Enter does not insert a newline. Use **X** to dismiss it. Clicking an editable field again reopens it.
@@ -34,6 +38,10 @@ The keyboard stays open when focus moves elsewhere. Press **Enter** to commit th
 
 Disabling Advanced Keyboard preserves its settings for later use.
 
+![English keyboard profile showing the prediction trie, Load trie button, autocorrect, and spelling options](images/keyboard-autocorrect-settings.png)
+
+*The English profile uses its built-in trie. Load trie imports a custom model; the adjacent options control autocorrect and spelling marks for text input.*
+
 ## Languages and switching
 
 Layout options include English (US), Spanish, French, German, Italian, Portuguese, Mandarin Chinese (Pinyin), Arabic, Hindi, Bengali, Indonesian, Urdu, Russian, and Greek.
@@ -46,6 +54,10 @@ For multilingual input:
 4. Select the **Default language**.
 
 With at least two enabled languages, a square **globe key** appears beside the space bar. It opens a list containing only the enabled languages. Choosing one switches the keys and prediction trie while retaining the current text field, text, and cursor. Switching can be repeated throughout the editing session.
+
+![Advanced Keyboard in Run mode with the active text field visible above its suggestion row and letter keys](images/advanced-keyboard-runtime.png)
+
+*A 480 × 320 runtime preview with English suggestions, a spelling underline, the globe key beside Space, and the X close control. The active text field remains visible above the keyboard.*
 
 A single enabled language has no globe key. Numeric input also hides it. Runtime language selection does not rewrite the project's saved default. Disabling multilingual support retains editable profiles in the project but exports only the default profile.
 

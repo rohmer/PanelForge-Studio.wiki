@@ -36,6 +36,10 @@ For example, a Save button can copy the text from `Device name` into a String va
 
 Use [Variables and bindings](Variables-and-Bindings) when the value should stay connected as the user edits it. Use a widget-value action when the application should accept it at a specific moment.
 
+![Widget events editor configuring Save settings to copy the Device name field's current Text into a variable](images/events-widget-value.png)
+
+*A saved Clicked action on `Save settings` reads `Device name` → Text into the `device_name` variable. Apply changes is disabled here because the shown binding is already saved.*
+
 ### Conditions and execution order
 
 An optional condition compares a project variable using equals, does not equal, greater than, less than, or true/nonempty. Condition values accept JSON literals such as `3`, `true`, and `"ready"`, as well as plain text.

@@ -14,6 +14,10 @@ The section appears for supported data properties. The current standard Slider s
 6. Choose **Save changes** and, for a delay policy, its delay in milliseconds.
 7. Choose **Connect setting** to apply the connection.
 
+![Standard Slider properties with its value connected to the display brightness setting in the NVS store](images/persistent-setting-connection.png)
+
+*Example: the standard Slider's Value is connected to `display/brightness` in NVS using the signed 64-bit setting type. The editor records this connection; the device's settings provider performs storage access.*
+
 Keys are logical UTF-8 names of 1–63 bytes, with no control characters. They are not NVS namespace names or FAT snapshot filenames.
 
 | Store | Meaning |

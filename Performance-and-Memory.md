@@ -2,6 +2,18 @@
 
 Use the editor's estimates to guide design, then measure the compiled application on its real target. Screen Memory, host profiling, linked firmware size, and device peak heap describe different parts of the budget.
 
+```mermaid
+flowchart LR
+    A["Design review"] --> E["Screen Memory estimate: widget instances and used fonts"]
+    A --> H["Host profiling: render, flush, input and prediction timing"]
+    A --> T["Target measurement: firmware size, peak heap, stack and panel timing"]
+    E --> R["Review the device budget"]
+    H --> R
+    T --> R
+```
+
+*Use each source for its stated scope. Screen Memory is not total device RAM, and desktop timings do not include a physical panel transfer. These figures are separate evidence, not values to add together.*
+
 ## Screen Memory
 
 The screen frame displays **Screen Memory: _N_ bytes**. Click the total to see its explanation. It combines native LVGL widget-instance sizes with unique used bitmap-font resources for that screen.

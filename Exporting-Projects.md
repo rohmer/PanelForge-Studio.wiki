@@ -14,6 +14,21 @@ PanelForge Studio separates the editable project from its deployment output. Sav
 
 Keep the editable JSON even when the deployed application uses another format. It retains the authoring context and imported resource library.
 
+```mermaid
+flowchart TD
+    P["Editable project JSON"] --> C["Generate C/C++ sources and assets"]
+    P --> D["Export Protobuf or PanelForge XML"]
+    P --> M["Export Python modules and assets"]
+    C --> N["Compile with the selected native LVGL version"]
+    D --> R["Load through a matching native runtime"]
+    M --> B["Run with the pinned LVGL MicroPython binding"]
+    N --> A["Application display/input drivers and device services"]
+    R --> A
+    B --> A
+```
+
+*Three delivery paths from the same design. Each needs the matching runtime or binding, plus application-provided drivers and services. The firmware project creator packages a starting project around the selected path.*
+
 ## Before exporting
 
 1. Save the project and confirm its display dimensions, start screen, and target LVGL version.
@@ -25,6 +40,10 @@ Keep the editable JSON even when the deployed application uses another format. I
 ## Generated C and C++ integration
 
 Choose **Export > LVGL source project...**, select the output folder and LVGL target, then export. The main generated interface is `ui.h`; supporting files describe required features, assets, and optional custom widgets or event handlers.
+
+![C export dialog showing the generated_ui destination, LVGL 9.6 target, and a successful preflight result](images/export-c-preflight.png)
+
+*Check project before export validates the complete design for the selected backend. This example is ready for LVGL 9.6 and reports source/asset sizes before files are written.*
 
 The C exporter supports **LVGL 9.6, 9.5, 9.3, 9.2, 9.1, and 8.3**, defaulting to 9.6. Its headers are usable from C++. Compile against the selected version; a successful export for one version does not imply that every authored property is available in another.
 

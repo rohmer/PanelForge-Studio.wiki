@@ -23,6 +23,10 @@ flowchart LR
 
 **Reveal** selects a connected widget. **Edit** changes a connection. **Remove** removes that connection while retaining the variable and widget.
 
+![Variables tab showing the Float setpoint variable with its name, history limit, and default value](images/variable-settings.png)
+
+*The `setpoint` variable uses Float, a history limit of 16, and default `25.5`. Expand the Tools panel or scroll its contents to reach the remaining C storage and connection controls.*
+
 ## Types and storage
 
 | Project type | Value | Generated C storage choices |
@@ -46,6 +50,10 @@ Choose C storage to match the actual application variable, rather than assuming 
 | Read and write | Variable ↔ widget | A setpoint slider and its value display stay synchronized. |
 
 Only compatible properties and directions are offered. Labels, geometry, opacity, and LED brightness are display properties. Editable text, selections, checked state, and interactive numeric values can send changes back.
+
+![Add widget connection dialog selecting the Main screen, Main slider value, and Read and write direction](images/variable-widget-connection.png)
+
+*Example: connect the Integer variable `counter` to the Main slider's Value using Read and write. The selected screen, widget, property, and direction define this individual connection.*
 
 Typical data connections include:
 

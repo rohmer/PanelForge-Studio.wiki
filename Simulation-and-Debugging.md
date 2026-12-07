@@ -16,6 +16,10 @@ Select **Project** above the Screens list and enable Advanced Keyboard. Add a te
 
 Use two text fields to test target switching and automatic scrolling. The keyboard stays open until Enter or its close button is selected. Numeric fields use the numeric layout. See [Advanced Keyboard](Advanced-Keyboard) for languages, tries, autocorrect, and input restrictions.
 
+![Run screen preview with Advanced Keyboard editing the Device name field](images/advanced-keyboard-runtime.png)
+
+*Run mode renders the device-sized screen inside the editor. Here the runtime keeps the selected text field visible while displaying the keyboard below it.*
+
 ## Compare display sizes
 
 Open **View > Device previews...** to compare two independent runtime renders. Built-in profiles include small ESP32 displays, larger touch displays, Raspberry Pi sizes, and portrait layouts.

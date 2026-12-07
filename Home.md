@@ -2,6 +2,10 @@
 
 PanelForge Studio is a visual editor for LVGL interfaces. Create screens with native controls, connect them to application data, preview interactions, and export the result for your device or desktop application.
 
+![PanelForge Studio workspace with a device settings screen, widget palette, hierarchy, and Properties](images/editor-workspace.png)
+
+*A device settings example in the native editor. The screen combines text entry, a Save action, and a Float Advanced Slider.*
+
 This wiki covers the current source tree, including features that may be newer than an installed release. Check **Help > About PanelForge Studio** for your application version. Projects and exported APIs retain some `UICreator` and `LVSerial` names for compatibility.
 
 ## Start here

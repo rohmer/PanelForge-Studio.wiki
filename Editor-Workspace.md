@@ -15,6 +15,10 @@ The workspace separates project organization, screen design, and application dat
 
 Use **View > Show panel** to reopen an individual panel, or **View > Restore all panels** to restore the workspace. **View > Workspace preferences...** controls panel sizes and the recovery snapshot interval.
 
+![Editor panels surrounding a device settings screen](images/editor-workspace.png)
+
+*Screens and the Tool Tray are on the left, Hierarchy is beside the canvas, Properties is on the right, and Tools is below the canvas. The preview's zoom is independent of its display dimensions.*
+
 ## Menu map
 
 | Menu | Main tasks |

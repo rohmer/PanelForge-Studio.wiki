@@ -25,6 +25,10 @@ Add **Symbol Button** from the same palette. Its button and symbol image appear 
 | Symbol child | Move or resize the image independently of the button |
 | **Select symbol to edit** | Switch selection directly from the button to its symbol |
 
+![Symbol Button selected with edge and corner resize handles, its separate Symbol child in the Hierarchy, and a standalone heart symbol](images/symbol-button-resizing.png)
+
+*Select the button to resize the control together, or select its Symbol child to adjust only the image.*
+
 Use edge/corner handles or the inspector dimensions for precise resizing. The symbol keeps its proportions when the button changes size. Escape cancels an active resize, and Undo/Redo restores completed edits.
 
 Attach actions or callbacks to the button's Events section. Exported symbol images route taps to their button so the image does not create a dead area in the touch target. See [Events and Actions](Events-and-Actions).

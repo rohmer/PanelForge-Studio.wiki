@@ -10,6 +10,10 @@ Themes coordinate appearance across screens. Reusable components share a widget 
 4. Change **Preview content** to **Your current screen** to inspect the actual design.
 5. Choose **Apply to project** or **Apply to selection**. For a larger review, use **Preview and apply**, followed by **Apply preview** or **Cancel preview**.
 
+![Theme gallery showing coordinated light and dark palettes, a live sample-controls preview, and project or selection application commands](images/theme-gallery.png)
+
+*The gallery previews real controls in the selected palette. The shared-token controls below the preview adjust its coordinated colors.*
+
 Previewing, switching preview content, or cancelling does not change the project. Applying is undoable. Preview sample controls are never inserted into your screen. Project themes also supply defaults for newly created widgets and Bootstrap components.
 
 The gallery spans restrained neutrals, high-contrast palettes, technical blues, botanical greens, and warmer editorial styles. Examples include Porcelain, Midnight Slate, Architect, Signal Paper, Signal Night, Blueprint, Vault, Bloom, Lagoon, Graphite, Aurora, and Cloudberry, with light/dark variants where offered.
